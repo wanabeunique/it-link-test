@@ -9,68 +9,21 @@ REST API сервис для управления объявлениями ав�
 
 ## Установка и запуск
 
-### 1. Клонировать репозиторий
-
 ```bash
 git clone <repo-url>
 cd itlink-test
-```
-
-### 2. Установить зависимости
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### 3. Настроить PostgreSQL
-
-Убедиться, что PostgreSQL запущен. Создать базу данных:
-
-```bash
-createdb cars
-```
-
-Скопировать `.env.example` в `.env` и при необходимости поправить строку подключения:
-
-```bash
-cp .env.example .env
-```
-
-### 4. Выполнить миграции
-
-```bash
-alembic upgrade head
-```
-
-### 5. Запустить приложение
-
-```bash
-uvicorn app.main:app --reload
-```
-
-Сервис доступен на http://localhost:8000.
-
-Swagger-документация: http://localhost:8000/docs.
-
-## Docker
-
-```bash
 docker compose up --build
 ```
 
-Приложение будет доступно на http://localhost:8000. Миграции в Docker нужно выполнить вручную:
+Приложение доступно на http://localhost:8000. Миграции выполняются автоматически.
 
-```bash
-docker compose exec app alembic upgrade head
-```
+Swagger-документация: http://localhost:8000/docs.
 
 ## API
 
 ### POST /car/create
 
-Создаёт новое объявление.
+Создаёт новое объявление. Ответ: `201 Created`.
 
 ```json
 {
@@ -92,19 +45,13 @@ docker compose exec app alembic upgrade head
 - `options` — необязательное. Если отсутствует или `null`, тех. характеристики не добавляются.
 - Если `options` передан, все поля внутри обязательны.
 
-Ответ: `201 Created`.
-
 ### GET /car/{id}
 
-Возвращает данные одного объявления с характеристиками (если есть).
-
-Ответ: `200 OK`.
+Возвращает данные одного объявления. Ответ: `200 OK`.
 
 ### GET /car/list?page=1
 
-Возвращает список объявлений с пагинацией (10 на страницу).
-
-Параметр `page` — опциональный, по умолчанию `1`.
+Cписок объявлений с пагинацией (10 на страницу). `page` — опциональный, по умолчанию `1`.
 
 Ответ: `200 OK`.
 
@@ -120,5 +67,5 @@ docker compose exec app alembic upgrade head
 ## Тесты
 
 ```bash
-pytest tests/ -v
+docker compose exec app pytest tests/ -v
 ```
